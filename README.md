@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Travel Agency SaaS
 
 Private-pilot monorepo for the approved travel agency platform. This workspace
@@ -43,3 +44,6 @@ Only Slice 0 infrastructure is in scope. Authentication, tenant provisioning,
 bookings, payments, and other business APIs remain deferred to their approved
 slices. The separate `shadcn-admin-main` reference template is not part of this
 workspace and must remain unchanged.
+=======
+# travel-agency-saas
+>>>>>>> origin/master
