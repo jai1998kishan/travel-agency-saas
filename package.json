@@ -1,0 +1,51 @@
+{
+  "name": "travel-agency-saas",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "corepack pnpm --parallel --filter @travel-agency/backend --filter @travel-agency/frontend run dev",
+    "dev:backend": "corepack pnpm --filter @travel-agency/backend dev",
+    "dev:frontend": "corepack pnpm --filter @travel-agency/frontend dev",
+    "dev:debug": "corepack pnpm --parallel --filter @travel-agency/backend --filter @travel-agency/frontend run dev:debug",
+    "dev:debug:backend": "corepack pnpm --filter @travel-agency/backend dev:debug",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose stop db",
+    "db:studio": "corepack pnpm --filter @travel-agency/backend db:studio",
+    "db:validate": "corepack pnpm --filter @travel-agency/backend db:validate",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "corepack pnpm --filter @travel-agency/frontend typecheck && corepack pnpm --filter @travel-agency/backend typecheck",
+    "test": "corepack pnpm --recursive --parallel --if-present test",
+    "test:watch": "corepack pnpm --recursive --parallel --if-present test:watch",
+    "test:coverage": "corepack pnpm --recursive --parallel --if-present test:coverage",
+    "test:e2e": "playwright test --config frontend/playwright.config.ts",
+    "test:e2e:ui": "playwright test --config frontend/playwright.config.ts --ui",
+    "build": "corepack pnpm --recursive --parallel --if-present build && node scripts/check-production-bundle.mjs",
+    "check": "corepack pnpm lint && corepack pnpm format:check && corepack pnpm typecheck && corepack pnpm boundaries && corepack pnpm test && corepack pnpm test:e2e && corepack pnpm build",
+    "boundaries": "node scripts/check-persona-boundaries.mjs",
+    "prepare": "node scripts/prepare-hooks.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@playwright/test": "^1.65.1",
+    "commitlint": "^21.3.0",
+    "dotenv-cli": "^10.0.0",
+    "eslint": "^10.2.1",
+    "globals": "^17.5.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.8.3",
+    "typescript-eslint": "^8.58.2"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,json,md,yml,yaml,css,html}": "prettier --write",
+    "*.{js,mjs,cjs,ts,tsx}": "eslint --fix"
+  }
+}

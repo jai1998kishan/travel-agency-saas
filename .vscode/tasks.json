@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Travel SaaS: dev",
+      "type": "shell",
+      "command": "corepack pnpm dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Travel SaaS: quality gate",
+      "type": "shell",
+      "command": "corepack pnpm check",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Travel SaaS: database up",
+      "type": "shell",
+      "command": "corepack pnpm db:up",
+      "problemMatcher": []
+    },
+    {
+      "label": "Travel SaaS: Prisma generate",
+      "type": "shell",
+      "command": "corepack pnpm --filter @travel-agency/backend db:generate",
+      "problemMatcher": []
+    }
+  ]
+}
